@@ -1,0 +1,49 @@
+[package]
+name = "ntpir"
+version = "0.1.0"
+edition = "2021"
+description = "NTPIR"
+license = "Apache-2.0"
+publish = false
+autobins = false
+
+[dependencies]
+rand = "0.8.6"
+rand_chacha = "0.3.1"
+
+# FFT (AVX-512 negacyclic convolution over Z_{2^64})
+tfhe-fft = { version = "0.10", features = ["std", "avx512"] }
+aligned-vec = "0.6"
+dyn-stack = "0.13"
+num-complex = "0.4"
+
+[dev-dependencies]
+fastrand = "2.0.0"
+
+[[bin]]
+name = "verify_ntru_p31_query"
+path = "src/bin/verify_ntru_p31_query.rs"
+
+[[bin]]
+name = "verify_ntru_ms_pack"
+path = "src/bin/verify_ntru_ms_pack.rs"
+
+[[bin]]
+name = "verify_ntru_p31_spp_e2e"
+path = "src/bin/verify_ntru_p31_spp_e2e.rs"
+
+[[bin]]
+name = "bench_ring_packing"
+path = "src/bin/bench_ring_packing.rs"
+
+[[bin]]
+name = "bench_end_to_end"
+path = "src/bin/bench_end_to_end.rs"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+
+[profile.release-with-debug]
+inherits = "release"
+debug = true

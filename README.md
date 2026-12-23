@@ -57,4 +57,4 @@ supported configurations:
 
 ## License
 
-Apache-2.0
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
